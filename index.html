@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+  
   <meta charset="UTF-8">
   <title>Кіт Чорнослив</title>
+  <!-- Готичні шрифти -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Cormorant+Garamond:wght@400;700&family=Oswald:wght@500&display=swap&subset=cyrillic" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="container">
   <header>
-    <h1>Кіт Чорнослив</h1>
+    <h1 class="title">Кіт Чорнослив</h1>
     <nav>
       <ul>
         <li><a href="index.html">Головна</a></li>
@@ -19,15 +27,49 @@
   <main>
     <section>
       <h2>Про мого котика</h2>
-      <p>Чорнослив — мій чорний кіт, який завжди поруч, коли я роблю домашні завдання.</p>
-      <img src="photo/chornoslyv-1.jpeg" alt="Чорнослив" width="300">
-      <img src="photo/chornoslyv-2.jpeg" alt="Чорнослив" width="300">
-      <img src="photo/chornoslyv-3.jpeg" alt="Чорнослив" width="300">
+      <p id="about">Чорнослив — мій чорний кіт, який завжди поруч, коли я роблю домашні завдання.</p>
+      <img class="cat-photo" src="photo/chornoslyv-1.jpeg" alt="Чорнослив" width="300">
+      <img class="cat-photo" src="photo/chornoslyv-2.jpeg" alt="Чорнослив" width="300">
+      <img class="cat-photo" src="photo/chornoslyv-3.jpeg" alt="Чорнослив" width="300">
 </section>
   </main>
 
   <footer>
     <p>© Чорнослив, 2025</p>
   </footer>
+</div>
+
+<script>
+(function(){
+  const N = 12;
+  const wrap = document.createElement('div');
+  wrap.className = 'cats';
+  document.body.appendChild(wrap);
+
+  const rnd = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+
+  for(let i=0;i<N;i++){
+    const el = document.createElement('span');
+    const img = new Image();
+    img.src = 'photo/black-cat.png';
+    img.alt = 'котик';
+    img.className = 'flying-cat';
+    el.appendChild(img);
+
+    // позиція та анімація прямо інлайном
+    el.style.position = 'absolute';
+    el.style.left = '-12vw';
+    el.style.top  = rnd(5,85) + 'vh';
+
+    const name  = Math.random()>0.5 ? 'cat-fly' : 'cat-walk';
+    const dur   = rnd(10,22);
+    const delay = rnd(0,10);
+    el.style.animation = `${name} ${dur}s linear ${delay}s infinite`;
+
+    wrap.appendChild(el);
+  }
+})();
+</script>
+
 </body>
 </html>

@@ -1,0 +1,242 @@
+/* ==================== ГОЛОВНЕ ОФОРМЛЕННЯ (ГОТИКА) ==================== */
+
+/* Темний фон з легкою “зернистістю” та м’яким градієнтом */
+html,body{height:100%}
+body{
+  margin:0; padding:0;
+  background-color:#0e0e10;
+  background-image:
+    radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.12));
+  background-size: 3px 3px, 100% 100%;
+  color:#e9e5d1;
+  font-family:"IM Fell English", Georgia, "Times New Roman", serif;
+  line-height:1.65;
+}
+
+
+/* Заголовки і меню – більш готичний акцент */
+h1, h2, nav a {
+  font-family: "UnifrakturMaguntia", "IM Fell English", serif;
+  color: #d9cba3;
+  text-shadow: 0 2px 0 #000, 0 0 12px rgba(191,167,122,.35);
+}
+
+/* Посилання в меню */
+nav a {
+  text-decoration: none;
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: .6px;
+  transition: color .25s ease, text-shadow .25s ease;
+}
+
+nav a:hover {
+  color: #e0c280;
+  text-shadow: 0 0 12px rgba(224,194,128,.35);
+}
+
+/* Декоративні смужки по боках (опційно – можна прибрати) */
+body::before, body::after{
+  content:"";
+  position:fixed; top:0; bottom:0; width:10px;
+  pointer-events:none; z-index:2;
+  background:linear-gradient(180deg, transparent, rgba(224,194,128,.12), transparent);
+}
+body::before{left:0} body::after{right:0}
+
+/* Контейнер як темний “пергамент” */
+.container{
+  max-width:1000px;
+  margin:40px auto;
+  padding:28px clamp(16px, 3vw, 36px);
+  background:rgba(18,18,20,.78);
+  border:1px solid #3a2e1f;
+  border-radius:12px;
+  box-shadow:
+    0 14px 40px rgba(0,0,0,.55),
+    inset 0 0 0 2px rgba(255,255,255,.04);
+}
+
+/* Заголовок у фрактурі (готика) */
+.title{
+  font-family:"UnifrakturMaguntia","IM Fell English",serif;
+  font-size:clamp(36px, 5vw, 56px);
+  color:#d9cba3;
+  text-align:center;
+  letter-spacing:.5px;
+  margin:0 0 8px 0;
+  text-shadow:0 2px 0 #000, 0 0 18px rgba(191,167,122,.25);
+}
+
+/* Меню */
+nav ul{list-style:none; margin:10px 0 0; padding:0; text-align:center}
+nav li{display:inline-block; margin:0 16px; position:relative}
+nav li a{
+  text-decoration:none;
+  color:#bfa77a;
+  font-variant:small-caps;
+  font-weight:700;
+  letter-spacing:.6px;
+  transition:color .25s ease, text-shadow .25s ease;
+}
+nav li a:hover{ color:#e0c280; text-shadow:0 0 12px rgba(224,194,128,.35) }
+nav li::after {
+  content: "✠";
+  color: #4a3c27;
+  margin-left: 20px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+nav li:last-child::after {
+  content: "";
+}
+
+
+/* Підзаголовки та абзаци */
+h2{ color:#e0d6b8; margin:18px 0 8px; letter-spacing:.4px }
+#about{ color:#d9d3be; }
+
+/* Роздільник між секціями (декор) */
+section + section{
+  margin-top:20px; padding-top:16px;
+  border-top:1px solid rgba(224,194,128,.18);
+  position:relative;
+}
+section + section::before{
+  content:"✠";
+  position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+  color:#6a5839; background:rgba(18,18,20,.78); padding:0 6px; font-size:20px;
+}
+
+/* Фото кота — рамка і тінь */
+.cat-photo{
+  display:block;
+  margin:18px auto;
+  border-radius:12px;
+  border:1px solid #3a2e1f;
+  box-shadow:0 10px 24px rgba(0,0,0,.55);
+}
+
+/* Підвал */
+footer p{ color:#8f876e; text-align:center; margin-top:26px; font-size:14px }
+
+/* ==================== КОТИКИ, ЩО БІГАЮТЬ ==================== */
+
+/* Шар поверх сайту для “рою” котів */
+.cats{ position:fixed; inset:0; pointer-events:none; z-index:9999; }
+
+/* Картинка кота (чорний, з тінню і повернутий носиком уперед) */
+.flying-cat{
+  width:48px; height:auto; display:block;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.65));
+  transform: scaleX(-1);              /* щоб дивився у напрямку руху */
+  transform-origin:center;
+}
+
+/* йде вправо */
+@keyframes cat-walk{
+  from{ transform:translateX(0) }
+  to  { transform:translateX(120vw) }
+}
+
+/* підстрибує під час руху вправо */
+@keyframes cat-fly{
+  from{ transform:translateX(0) translateY(0) }
+  50% { transform:translateX(60vw) translateY(-30px) }
+  to  { transform:translateX(120vw) translateY(0) }
+}
+
+/* ==================== АДАПТИВ ==================== */
+@media (max-width: 768px){
+  .container{ margin:24px 8px; padding:20px }
+  nav li{ margin:0 10px }
+  .cat-photo{ width:100%; height:auto }
+}
+/* Основний текст – IM Fell English */
+body {
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  color: #e9e5d1;
+  line-height: 1.65;
+  background-color: #0e0e10;
+}
+
+/* Заголовки – UnifrakturMaguntia */
+h1, h2, h3, nav a {
+  font-family: 'UnifrakturMaguntia', 'IM Fell English', serif;
+  color: #d9cba3;
+  text-shadow: 0 2px 0 #000, 0 0 12px rgba(191,167,122,.35);
+}
+/* Основний текст сайту */
+body {
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+}
+
+/* Заголовки та меню у готичному стилі */
+h1, h2, h3, nav a {
+  font-family: 'UnifrakturMaguntia', 'IM Fell English', serif;
+}
+/* Основний текст */
+body{
+  font-family: 'Noto Serif', Georgia, 'Times New Roman', serif;
+  color:#e9e5d1;
+  line-height:1.65;
+}
+
+/* Заголовки та меню – з готичним характером */
+h1, h2, h3, nav a{
+  font-family: 'Oranienbaum', 'Noto Serif', serif;
+  color:#d9cba3;
+  letter-spacing:.5px;
+  text-shadow:0 2px 0 #000, 0 0 12px rgba(191,167,122,.35);
+}
+/* Основний текст */
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color:#e9e5d1;
+  line-height:1.65;
+  background-color:#0e0e10;
+}
+
+/* Заголовки */
+h1, h2, h3 {
+  font-family: 'Oranienbaum', serif;
+  color:#d9cba3;
+  text-shadow:0 2px 0 #000, 0 0 12px rgba(191,167,122,.35);
+}
+
+/* Меню */
+nav a {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:#bfa77a;
+  text-decoration:none;
+  transition:color .25s ease, text-shadow .25s ease;
+}
+
+nav a:hover {
+  color:#e0c280;
+  text-shadow:0 0 12px rgba(224,194,128,.35);
+}
+nav li::after {
+  content: "✠";
+  color: #6a5839;
+  margin-left: 12px;     /* трохи менший відступ */
+  font-size: 0.8em;      /* зменшуємо розмір */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+nav li:hover::after {
+  color: #e0c280;
+  text-shadow: 0 0 8px rgba(224,194,128,.45);
+}
+
+nav li:last-child::after {
+  content: "";
+}
